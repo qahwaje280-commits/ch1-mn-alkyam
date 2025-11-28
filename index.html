@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار اللغة العربية - القيم الإنسانية في القرآن الكريم</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2c3e50, #4a90e2);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 5px solid #fdbb2d;
+        }
+        
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            background-color: #34495e;
+            color: white;
+            padding: 15px 25px;
+            border-bottom: 1px solid #2c3e50;
+        }
+        
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #fdbb2d;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        
+        .timer {
+            background-color: #e74c3c;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .content {
+            display: flex;
+            min-height: 500px;
+        }
+        
+        .questions-container {
+            flex: 3;
+            padding: 25px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .question {
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-right: 5px solid #4a90e2;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .question:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .question-number::before {
+            content: "س";
+            margin-left: 5px;
+        }
+        
+        .question-text {
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #2c3e50;
+        }
+        
+        .options {
+            margin-right: 20px;
+        }
+        
+        .option {
+            margin-bottom: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background-color: #edf5ff;
+            border-color: #4a90e2;
+        }
+        
+        .option input {
+            margin-left: 10px;
+        }
+        
+        .option label {
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .controls {
+            text-align: center;
+            margin: 30px 0;
+            padding: 0 25px;
+        }
+        
+        button {
+            background: linear-gradient(to right, #4a90e2, #2c3e50);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            margin: 0 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .results-container {
+            flex: 2;
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-left: 1px solid #dee2e6;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .results {
+            text-align: center;
+            width: 100%;
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#4CAF50 0%, #4CAF50 var(--percentage, 0%), #e0e0e0 var(--percentage, 0%) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .score-inner {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .score-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .score-label {
+            font-size: 1em;
+            color: #7f8c8d;
+        }
+        
+        .results-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .result-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .result-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .result-label {
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        
+        .correct {
+            color: #4CAF50;
+        }
+        
+        .incorrect {
+            color: #e74c3c;
+        }
+        
+        .recommendations {
+            background-color: #e8f4fc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            width: 100%;
+            border-right: 4px solid #4a90e2;
+        }
+        
+        .recommendations h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .recommendations p {
+            margin-bottom: 10px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .results-container {
+                border-left: none;
+                border-top: 1px solid #dee2e6;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        /* تخصيص شريط التمرير */
+        .questions-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .questions-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .questions-container::-webkit-scrollbar-thumb {
+            background: #4a90e2;
+            border-radius: 10px;
+        }
+        
+        .questions-container::-webkit-scrollbar-thumb:hover {
+            background: #2c3e50;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .page-btn {
+            background: #e0e0e0;
+            border: none;
+            padding: 8px 12px;
+            margin: 0 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .page-btn.active {
+            background: #4a90e2;
+            color: white;
+        }
+        
+        .page-btn:hover {
+            background: #d0d0d0;
+        }
+        
+        .page-btn.active:hover {
+            background: #3a7bc8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>اختبار اللغة العربية</h1>
+            <p class="subtitle">الوحدة الأولى: القيم الإنسانية في القرآن الكريم (95 سؤالاً)</p>
+        </header>
+        
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value" id="total-questions">95</div>
+                <div class="stat-label">إجمالي الأسئلة</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="answered-questions">0</div>
+                <div class="stat-label">الأسئلة المجابة</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value timer" id="timer">00:00</div>
+                <div class="stat-label">الوقت المنقضي</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="best-score">0%</div>
+                <div class="stat-label">أفضل نتيجة</div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="questions-container" id="questions-container">
+                <!-- سيتم إضافة الأسئلة هنا -->
+            </div>
+            
+            <div class="results-container">
+                <div class="results" id="results">
+                    <div class="score-circle">
+                        <div class="score-inner">
+                            <div class="score-value" id="score-percentage">0%</div>
+                            <div class="score-label">النسبة المئوية</div>
+                        </div>
+                    </div>
+                    
+                    <div class="results-details">
+                        <div class="result-item">
+                            <div class="result-value" id="total-score">0/0</div>
+                            <div class="result-label">الدرجة الكلية</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value correct" id="correct-answers">0</div>
+                            <div class="result-label">الإجابات الصحيحة</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value incorrect" id="incorrect-answers">0</div>
+                            <div class="result-label">الإجابات الخاطئة</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value" id="empty-answers">0</div>
+                            <div class="result-label">الأسئلة غير المجابة</div>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendations">
+                        <h3>التوصيات</h3>
+                        <p id="recommendation-text">أكمل الاختبار لرؤية التوصيات المخصصة حسب أدائك</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="pagination" id="pagination">
+            <!-- سيتم إضافة أزرار الترقيم الصفحي هنا -->
+        </div>
+        
+        <div class="controls">
+            <button id="submit-btn">تقديم الإجابات</button>
+            <button id="reset-btn">إعادة البدء</button>
+            <button id="show-all-btn">عرض جميع الأسئلة</button>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الأسئلة (95 سؤالاً)
+        const questions = [
+            {
+                id: 1,
+                text: "الكلمة التي تعني 'محدث للإنسان والخلط' هي:",
+                options: [
+                    { id: "a", text: "طلبهًا" },
+                    { id: "b", text: "مشتبه" },
+                    { id: "c", text: "غير مقداره" },
+                    { id: "d", text: "دانية" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 2,
+                text: "دلالة التركيب 'لمن عزم الأمر' هو:",
+                options: [
+                    { id: "a", text: "قوة الأمور وحتمتها" },
+                    { id: "b", text: "الأمر الذي يهم الإنسان" },
+                    { id: "c", text: "الأمر الذي حث الله عليه وأكده" },
+                    { id: "d", text: "الأمر الذي يهم الله عنه" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 3,
+                text: "التركيب المكون من (نعم + ما) يقصد به:",
+                options: [
+                    { id: "a", text: "النفي" },
+                    { id: "b", text: "الذم" },
+                    { id: "c", text: "الاستفهام" },
+                    { id: "d", text: "النصح" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 4,
+                text: "ما لا يعتبر من الوجوه المادية في تأدية الأمانات:",
+                options: [
+                    { id: "a", text: "الأمر بالمعروف والنهي عن المنكر" },
+                    { id: "b", text: "إتقان المهني لعمله أثناء القيام به" },
+                    { id: "c", text: "إرجاع الأمانة المالية" },
+                    { id: "d", text: "المحافظة على سيارة الجار" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 5,
+                text: "العبارة غير الصحيحة هي:",
+                options: [
+                    { id: "a", text: "الشورى أساس الحكم" },
+                    { id: "b", text: "الأمانة أساس العدل" },
+                    { id: "c", text: "العدل أهم من الإنصاف" },
+                    { id: "d", text: "القبائل هم أعلى طبقات النسب" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 6,
+                text: "الجملة التي تعتبر من باب الإنصاف:",
+                options: [
+                    { id: "a", text: "يساوي الرجل بين زوجاته في النفقة" },
+                    { id: "b", text: "توزيع الكتب المدرسية على الطلبة" },
+                    { id: "c", text: "تحرير أولياء المدرسة والنشء عليهم" },
+                    { id: "d", text: "بناء الحدائق والملاعب في الأحياء" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 7,
+                text: "ما لا يدل على العدل:",
+                options: [
+                    { id: "a", text: "استعمال الأمور في مواضعها" },
+                    { id: "b", text: "استعمال الأمور من غير زيادة ولا نقصان" },
+                    { id: "c", text: "المحكم من النفس ولا يكون بين أكثر من اثنين" },
+                    { id: "d", text: "المحكم على الأشياء ضمن معايير خارجية" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 8,
+                text: "الآية التي تدل على مرتبة العدل في التعامل مع المسيء:",
+                options: [
+                    { id: "a", text: "وجزاء سيئة سيئة مثلها" },
+                    { id: "b", text: "فمن عفا وأصلح فأجره على الله" },
+                    { id: "c", text: "إن الله لا يهدي الظالمين" },
+                    { id: "d", text: "أولئك لهم عذاب أليم" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 9,
+                text: "أفاد الاستفهام في 'ومن أحسن قولاً ممن دعا إلى الله':",
+                options: [
+                    { id: "a", text: "النفي" },
+                    { id: "b", text: "التقرير" },
+                    { id: "c", text: "التهويل" },
+                    { id: "d", text: "النصح" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 10,
+                text: "الآية التي تحتوي على تركيب 'إن الله لا تخفى عليه خافية':",
+                options: [
+                    { id: "a", text: "إذا كان لمن عزم الأمور" },
+                    { id: "b", text: "إن الله لا يهدي الظالمين" },
+                    { id: "c", text: "ذلك تقدير العزيز العليم" },
+                    { id: "d", text: "إن الله عليم خبير" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 11,
+                text: "الآية التي ظهر فيها التكريم الإلهي:",
+                options: [
+                    { id: "a", text: "ومن آتى حَمَلَ لَهُ الْعَدْمِهِ..." },
+                    { id: "b", text: "ومن صبر وغفر إن ذلك لعزم الأمور" },
+                    { id: "c", text: "إنا أكرمتك عند الله أتقاك" },
+                    { id: "d", text: "إن الله غفور رحيم" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 12,
+                text: "الآية التي تدل على تبديل الغضب بالصبر والجهل بالحلم:",
+                options: [
+                    { id: "a", text: "ومن آتى نفسه واجدة فاستغفر واستعاذ" },
+                    { id: "b", text: "ومن صبر وغفر إن ذلك لعزم الأمور" },
+                    { id: "c", text: "ذق إنك أنت العزيز الكريم" },
+                    { id: "d", text: "إن الله مع الصابرين" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 13,
+                text: "دلالة الآية على معرفة الأنساب:",
+                options: [
+                    { id: "a", text: "معرفة الأنساب عرفة (حرّمها الإسلام)" },
+                    { id: "b", text: "معرفة الأنساب تعني التفاخر بالنسب" },
+                    { id: "c", text: "معرفة الأنساب مطوية مشروعة" },
+                    { id: "d", text: "معرفة الأنساب مكروهة" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 14,
+                text: "الكلمة التي تحمل معنى 'ما يظهر من الشعر':",
+                options: [
+                    { id: "a", text: "ينبيه" },
+                    { id: "b", text: "دانية" },
+                    { id: "c", text: "النوى" },
+                    { id: "d", text: "قنوان" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 15,
+                text: "الآية التي لا تؤكد قيمة التسامح:",
+                options: [
+                    { id: "a", text: "فمن عفا وأصلح فأجره على الله" },
+                    { id: "b", text: "ولا تستوي الحسنة ولا السيئة ادفع بالتي هي أحسن" },
+                    { id: "c", text: "ولن صبر وغفر إن ذلك لمن عزم الأمور" },
+                    { id: "d", text: "والذين إذا أصابهم البغي هم ينتصرون" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 16,
+                text: "العلاقة بين العدل والإنصاف:",
+                options: [
+                    { id: "a", text: "مترادفات" },
+                    { id: "b", text: "طباق" },
+                    { id: "c", text: "العدل أهم والإنصاف أوسع" },
+                    { id: "d", text: "بينهما تضاد" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 17,
+                text: "ما لا يمثل الوظيفة الفنية للطباق:",
+                options: [
+                    { id: "a", text: "إضافة جرْب موسيقي" },
+                    { id: "b", text: "إدارة ذهن المنافق بالنقضات" },
+                    { id: "c", text: "تقوية المعنى" },
+                    { id: "d", text: "إبراز المعنى وتأكيده" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 18,
+                text: "من ملامح التكريم الإلهي في الآية:",
+                options: [
+                    { id: "a", text: "نزع الجنس ليكونوا ذكورًا وإناثًا" },
+                    { id: "b", text: "هبَّ الله للناس السبل للرزق" },
+                    { id: "c", text: "النسب للتفاخر" },
+                    { id: "d", text: "التفاضل بالأحساب" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 19,
+                text: "الآية التي تعبر عن مرتبة الفضل في التعامل مع المسيء:",
+                options: [
+                    { id: "a", text: "وجزاء سيئة سيئة مثلها" },
+                    { id: "b", text: "ولن انتصر بعد ظلمه فأولئك ما عليهم من سبيل" },
+                    { id: "c", text: "فمن عفا وأصلح فهو على الله" },
+                    { id: "d", text: "وإن ربك لذو مغفرة للناس على ظلمهم" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 20,
+                text: "ما لم يرد فيه الطباق:",
+                options: [
+                    { id: "a", text: "الشمس والقمر" },
+                    { id: "b", text: "الإصلاح والليل" },
+                    { id: "c", text: "البر والبحر" },
+                    { id: "d", text: "الذكر والأنثى" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 21,
+                text: "المقصود بـ 'يَعِظُكُم به':",
+                options: [
+                    { id: "a", text: "ينهاكم" },
+                    { id: "b", text: "يرشدكم" },
+                    { id: "c", text: "خَدَرَكُم" },
+                    { id: "d", text: "يستحكم" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 22,
+                text: "قيمة التسامح وردت لتدفع به:",
+                options: [
+                    { id: "a", text: "للكرامة الإنسانية" },
+                    { id: "b", text: "أساس الحكم" },
+                    { id: "c", text: "دفع الباطل والجهل" },
+                    { id: "d", text: "التعافي بين الجميع" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 23,
+                text: "الآية التي تأمر بمقابلة الإساءة بالإحسان:",
+                options: [
+                    { id: "a", text: "ادفع بالتي هي أحسن..." },
+                    { id: "b", text: "ومن أحسن قولاً ممن دعا إلى الله..." },
+                    { id: "c", text: "والذين إذا أصابهم البغي هم ينتصرون" },
+                    { id: "d", text: "ولن انتصر بعد ظلمه..." }
+                ],
+                correct: "a"
+            },
+            {
+                id: 24,
+                text: "المعنى البلاغي للاستفهام في 'فأنى تؤفكون':",
+                options: [
+                    { id: "a", text: "النصح" },
+                    { id: "b", text: "التوبيخ والاستنكار" },
+                    { id: "c", text: "التعجب" },
+                    { id: "d", text: "النصح والإنكار" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 25,
+                text: "القيم التي تدل عليها الآية:",
+                options: [
+                    { id: "a", text: "العدل بين الناس والمساواة" },
+                    { id: "b", text: "أداء الأمانات" },
+                    { id: "c", text: "العدل والمسامحة" },
+                    { id: "d", text: "الشورى والتسامح" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 26,
+                text: "الآية التي تشير إلى وحدة النشأة:",
+                options: [
+                    { id: "a", text: "وليس الذكر كالأُنثى" },
+                    { id: "b", text: "إنا خلقناكم من ذكر وأنثى..." },
+                    { id: "c", text: "منها خلقناكم وفيها نعيدكم..." },
+                    { id: "d", text: "يخرج الحي من الميت..." }
+                ],
+                correct: "b"
+            },
+            {
+                id: 27,
+                text: "الآية التي تحتوي على كلمة بمعنى 'تابع قريب':",
+                options: [
+                    { id: "a", text: "ولن انتصر بعد ظلمه..." },
+                    { id: "b", text: "ادفع بالتي هي أحسن..." },
+                    { id: "c", text: "والذين إذا أساءهم البغي هم ينتصرون" },
+                    { id: "d", text: "إن الله فالق الحب والنوى" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 28,
+                text: "ما يعد من الأمانات المادية:",
+                options: [
+                    { id: "a", text: "دفع الزكاة" },
+                    { id: "b", text: "الأمر بالمعروف" },
+                    { id: "c", text: "إقامة الصلاة" },
+                    { id: "d", text: "إتقان المهنة" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 29,
+                text: "نهاية الآية 'يفقهون' ترتكز على:",
+                options: [
+                    { id: "a", text: "حساب الشمس والقمر" },
+                    { id: "b", text: "التأمل في خلق الإنسان" },
+                    { id: "c", text: "التفكر في الآيات" },
+                    { id: "d", text: "التدبر في الكون" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 30,
+                text: "الآية التي تتضمن عناصر الكون للاستدلال:",
+                options: [
+                    { id: "a", text: "إن الله فالق الحب والنوى..." },
+                    { id: "b", text: "وهو الذي جعل لكم النجوم لتهتدوا..." },
+                    { id: "c", text: "وهو الذي أنزل من السماء ماء..." },
+                    { id: "d", text: "فأخرجنا به خمرًا..." }
+                ],
+                correct: "b"
+            },
+            {
+                id: 31,
+                text: "العبارة التي تشير إلى تساوي البشر في النسب:",
+                options: [
+                    { id: "a", text: "خلقناكم من ذكر وأنثى" },
+                    { id: "b", text: "جعلناكم شعوبًا وقبائل لتعارفوا" },
+                    { id: "c", text: "أكرمكم عند الله أتقاكم" },
+                    { id: "d", text: "إن الله عليم خبير" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 32,
+                text: "الآية التي تختم بـ 'لقوم يفقهون':",
+                options: [
+                    { id: "a", text: "وهو الذي أنشأكم من نفس واحدة..." },
+                    { id: "b", text: "وهو الذي جعل لكم النجوم..." },
+                    { id: "c", text: "فاقرأوا ما تيسر من القرآن..." },
+                    { id: "d", text: "فالق الإصباح..." }
+                ],
+                correct: "a"
+            },
+            {
+                id: 33,
+                text: "الثمر الذي يسبب اللبس بسبب التشابه:",
+                options: [
+                    { id: "a", text: "الزيتون والرمان مشتبه وغير متشابه" },
+                    { id: "b", text: "الجنات من أعناب" },
+                    { id: "c", text: "الشمس والقمر" },
+                    { id: "d", text: "فاقرأوا ما تيسر..." }
+                ],
+                correct: "a"
+            },
+            {
+                id: 34,
+                text: "النتيجة في الآية 'لتعارفوا':",
+                options: [
+                    { id: "a", text: "لتعارفوا" },
+                    { id: "b", text: "إن الله عليم خبير" },
+                    { id: "c", text: "جعلناكم شعوبًا وقبائل" },
+                    { id: "d", text: "إنا خلقناكم من ذكر وأنثى" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 35,
+                text: "نهاية الآية 'لقوم يفقهون':",
+                options: [
+                    { id: "a", text: "يؤمنون" },
+                    { id: "b", text: "يفلحون" },
+                    { id: "c", text: "يعقلون" },
+                    { id: "d", text: "يعلمون" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 36,
+                text: "ما يندرج تحت الأمانة المادية:",
+                options: [
+                    { id: "a", text: "الإيصاء" },
+                    { id: "b", text: "العارية" },
+                    { id: "c", text: "الأمر بالمعروف" },
+                    { id: "d", text: "الوجه للمهر" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 37,
+                text: "الآية التي تحمل معنى 'لا حرج ولا مؤاخذة':",
+                options: [
+                    { id: "a", text: "إن الله غفور رحيم" },
+                    { id: "b", text: "ومن أحسن قولاً..." },
+                    { id: "c", text: "ولمن انتصر بعد ظلم..." },
+                    { id: "d", text: "ولن صبر وغفر..." }
+                ],
+                correct: "d"
+            },
+            {
+                id: 38,
+                text: "ما يشير إلى أساس الحكم:",
+                options: [
+                    { id: "a", text: "وإذا حكمتم بين الناس أن تحكموا بالعدل" },
+                    { id: "b", text: "والذين استجابوا لربهم وأقاموا الصلاة" },
+                    { id: "c", text: "ولن صبر وغفر..." },
+                    { id: "d", text: "إنا خلقناكم من ذكر وأنثى" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 39,
+                text: "التوجيه القرآني في 'وإذا حكمتم بين الناس أن تحكموا بالعدل':",
+                options: [
+                    { id: "a", text: "تطبيق العدل الشامل" },
+                    { id: "b", text: "تأدية الحقوق المعنوية" },
+                    { id: "c", text: "تطبيق العدل من النفس" },
+                    { id: "d", text: "تأدية الحقوق المادية" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 40,
+                text: "الحكم على الأشياء بمعايير خارجية هو:",
+                options: [
+                    { id: "a", text: "العدل" },
+                    { id: "b", text: "الإنصاف" },
+                    { id: "c", text: "التسامح" },
+                    { id: "d", text: "الشورى" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 41,
+                text: "الآية التي يظهر فيها الطباق للترغيب والترهيب:",
+                options: [
+                    { id: "a", text: "يخرج الحي من الميت..." },
+                    { id: "b", text: "ولا تستوي الحسنة ولا السيئة..." },
+                    { id: "c", text: "وهو الذي جعل لكم النجوم..." },
+                    { id: "d", text: "يا أيها الناس إنا خلقناكم..." }
+                ],
+                correct: "a"
+            },
+            {
+                id: 42,
+                text: "التوظيف المجازي لكلمة 'فالق':",
+                options: [
+                    { id: "a", text: "ماء النهر فالق الأرض" },
+                    { id: "b", text: "الزئران فالق الطريق" },
+                    { id: "c", text: "فالق الصباح" },
+                    { id: "d", text: "إن الله فالق الحب والنوى" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 43,
+                text: "الجذر اللغوي لكلمتي 'مشتبه، متشابه':",
+                options: [
+                    { id: "a", text: "شهب" },
+                    { id: "b", text: "شبه" },
+                    { id: "c", text: "شابه" },
+                    { id: "d", text: "شبه" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 44,
+                text: "مراتب التعامل مع المسيء في الآية:",
+                options: [
+                    { id: "a", text: "فضل عدل ظلم" },
+                    { id: "b", text: "عدل فضل ظلم" },
+                    { id: "c", text: "عدل ظلم فضل" },
+                    { id: "d", text: "ظلم عدل فضل" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 45,
+                text: "الأسلوب الإنشائي المؤثر في السامع:",
+                options: [
+                    { id: "a", text: "الاستفهام" },
+                    { id: "b", text: "التعجب" },
+                    { id: "c", text: "النصح" },
+                    { id: "d", text: "الطباق" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 46,
+                text: "المقصود بشعوب وقبائل:",
+                options: [
+                    { id: "a", text: "قبائل من أصول الشعوب" },
+                    { id: "b", text: "مترادفتان" },
+                    { id: "c", text: "شعوب أوسع من القبيلة" },
+                    { id: "d", text: "الشعب جماعة قليلة من الناس" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 47,
+                text: "الآية التي لا تتضمن سببًا ونتيجة:",
+                options: [
+                    { id: "a", text: "يا أيها الناس إنا خلقناكم..." },
+                    { id: "b", text: "إن الله يأمركم أن تؤدوا الأمانات..." },
+                    { id: "c", text: "وهو الذي أنزل من السماء ماء..." },
+                    { id: "d", text: "وهو الذي جعل لكم النجوم..." }
+                ],
+                correct: "b"
+            },
+            {
+                id: 48,
+                text: "القيمة التي تدفع الباطل والجهل:",
+                options: [
+                    { id: "a", text: "التسامح" },
+                    { id: "b", text: "العدل" },
+                    { id: "c", text: "الصبر" },
+                    { id: "d", text: "التعاون" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 49,
+                text: "القيمة التي هي أساس الحكم:",
+                options: [
+                    { id: "a", text: "التسامح" },
+                    { id: "b", text: "العدل" },
+                    { id: "c", text: "الصبر" },
+                    { id: "d", text: "التعاون" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 50,
+                text: "الآية التي تشير إلى الاجتماع والتآلف:",
+                options: [
+                    { id: "a", text: "يا أيها الناس إنا خلقناكم..." },
+                    { id: "b", text: "ومن أحسن قولاً..." },
+                    { id: "c", text: "والذين استجابوا لربهم..." },
+                    { id: "d", text: "ولن صبر وغفر..." }
+                ],
+                correct: "a"
+            },
+            {
+                id: 51,
+                text: "الآية التي تشير إلى الصفح والمسامحة في التعامل مع المسيء:",
+                options: [
+                    { id: "a", text: "والذين إذا أغاظهم الجهل لا ينتصرون" },
+                    { id: "b", text: "فمن عفا وأصلح فأجره على الله" },
+                    { id: "c", text: "وجزاء سيئة سيئة مثلها" },
+                    { id: "d", text: "ولمن انتصر بعد ظلم..." }
+                ],
+                correct: "b"
+            },
+            {
+                id: 52,
+                text: "مفرد كلمة 'قنوان' في قوله تعالى (ومن النخل من طلعها قنوان دانية):",
+                options: [
+                    { id: "a", text: "قنوة" },
+                    { id: "b", text: "قناة" },
+                    { id: "c", text: "قنو" },
+                    { id: "d", text: "قنار" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 53,
+                text: "العبارة الصحيحة عن العدل والإنصاف:",
+                options: [
+                    { id: "a", text: "الإنصاف يعتمد على معايير خارجية" },
+                    { id: "b", text: "العدل بين طرفين والإنصاف بين أكثر" },
+                    { id: "c", text: "الإنصاف أعم من العدل" },
+                    { id: "d", text: "العدل استعمال الأمور في مواضعها" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 54,
+                text: "العلاقة بين القبائل والشعوب:",
+                options: [
+                    { id: "a", text: "القبائل للتفاخر والشعوب للتعارف" },
+                    { id: "b", text: "الشعوب للتعارف والقبائل للتفاخر" },
+                    { id: "c", text: "القبائل للتعارف والشعوب للتفاخر" },
+                    { id: "d", text: "الشعوب للتفاخر والقبائل للتعارف" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 55,
+                text: "معنى 'دانية':",
+                options: [
+                    { id: "a", text: "قريبة صعبة التناول" },
+                    { id: "b", text: "قريبة سهلة التناول" },
+                    { id: "c", text: "بعيدة سهلة التناول" },
+                    { id: "d", text: "بعيدة صعبة التناول" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 56,
+                text: "المقصود بـ 'شعوب':",
+                options: [
+                    { id: "a", text: "مفردها شعب وهي أجل طبقات النسب" },
+                    { id: "b", text: "مفردها شعب وهي دون القبائل" },
+                    { id: "c", text: "مفردها شعب وهي أجل طبقات النسب" },
+                    { id: "d", text: "مفردها شعب وهي للتفاخر" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 57,
+                text: "دلالة 'مشتبه وغير متشابه':",
+                options: [
+                    { id: "a", text: "اختلاف الأوراق وتشابه الثمار" },
+                    { id: "b", text: "تشابه الأوراق واختلاف الثمار" },
+                    { id: "c", text: "اختلاف الأوراق واختلاف الثمار" },
+                    { id: "d", text: "تشابه الأوراق واختلاف الثمار" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 58,
+                text: "الجملة التي تدل على 'الشعوب':",
+                options: [
+                    { id: "a", text: "هم المتفرعون من الأصل" },
+                    { id: "b", text: "هم الأكثر والأقوى" },
+                    { id: "c", text: "هم الأقل والأضعف" },
+                    { id: "d", text: "هم الأقل عددًا" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 59,
+                text: "الآية التي تدل على الأمور التي حث الله عليها:",
+                options: [
+                    { id: "a", text: "وما عليهم من سبيل" },
+                    { id: "b", text: "يريدون في الأرض غير الحق" },
+                    { id: "c", text: "فمن عفا وأصلح فأجره على الله" },
+                    { id: "d", text: "ولن صبر وغفر إن ذلك لعزم الأمور" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 60,
+                text: "القيمة التي هي سبيل للتعافي:",
+                options: [
+                    { id: "a", text: "التسامح" },
+                    { id: "b", text: "العدل" },
+                    { id: "c", text: "الشورى" },
+                    { id: "d", text: "التعاون" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 61,
+                text: "النتيجة في آية التعارف:",
+                options: [
+                    { id: "a", text: "التعاون بين البشر" },
+                    { id: "b", text: "جعل البشر من آدم وحواء" },
+                    { id: "c", text: "خلق الإنسان من أصل واحد" },
+                    { id: "d", text: "التفاخر بالنسب" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 62,
+                text: "الحكم بناءً على معايير خارجية هو:",
+                options: [
+                    { id: "a", text: "التسامح" },
+                    { id: "b", text: "العدل" },
+                    { id: "c", text: "الشورى" },
+                    { id: "d", text: "الإنصاف" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 63,
+                text: "الآية التي تدل على الثوابت للاهتداء:",
+                options: [
+                    { id: "a", text: "وهو الذي جعل لكم النجوم لتهتدوا" },
+                    { id: "b", text: "يخرج الحي من الميت" },
+                    { id: "c", text: "قد فصلنا الآيات لقوم يعلمون" },
+                    { id: "d", text: "فالق الإصباح" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 64,
+                text: "معنى 'تؤفكون':",
+                options: [
+                    { id: "a", text: "يصرفون إلى الآخرين" },
+                    { id: "b", text: "يقصدون عن الصواب" },
+                    { id: "c", text: "يرجون الله" },
+                    { id: "d", text: "يستعملون التعالي" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 65,
+                text: "الآية التي تشير إلى العفو في التعامل مع المسيء:",
+                options: [
+                    { id: "a", text: "والذين إذا أصابهم البغي هم ينتصرون" },
+                    { id: "b", text: "فمن عفا وأصلح فأجره على الله" },
+                    { id: "c", text: "وجزاء سيئة سيئة مثلها" },
+                    { id: "d", text: "ولمن انتصر بعد ظلم..." }
+                ],
+                correct: "b"
+            },
+            {
+                id: 66,
+                text: "الميزان الصرفي لـ 'مشتبها ومتشابه':",
+                options: [
+                    { id: "a", text: "مفتعال – متفاعل" },
+                    { id: "b", text: "متفاعل – مفتعال" },
+                    { id: "c", text: "مفاعل – متفاعل" },
+                    { id: "d", text: "متفاعل – مفاعل" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 67,
+                text: "المعنى البلاغي لـ 'فأنى تؤفكون':",
+                options: [
+                    { id: "a", text: "النصح والتهديد" },
+                    { id: "b", text: "النصح والاستفهام" },
+                    { id: "c", text: "الفخر" },
+                    { id: "d", text: "النصح والإرشاد" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 68,
+                text: "المعنى البلاغي لـ 'ومن أحسن قولاً':",
+                options: [
+                    { id: "a", text: "النفي" },
+                    { id: "b", text: "التقرير" },
+                    { id: "c", text: "الإنكار" },
+                    { id: "d", text: "التفخيم" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 69,
+                text: "الآية التي تفيد عدم مؤاخذة المنتصر بعد الظلم:",
+                options: [
+                    { id: "a", text: "والذين إذا ألمّهم الغيّ يتذكرون" },
+                    { id: "b", text: "والذين صبروا وغفروا إن ذلك لعزم الأمور" },
+                    { id: "c", text: "ولمن انتصر بعد ظلم فأولئك ما عليهم من سبيل" },
+                    { id: "d", text: "ادفع بالتي هي أحسن..." }
+                ],
+                correct: "c"
+            },
+            {
+                id: 70,
+                text: "الجوانب التي أكدها القصص القرآني:",
+                options: [
+                    { id: "a", text: "الأخلاقي والقصصي" },
+                    { id: "b", text: "الاجتماعي والعقيدي" },
+                    { id: "c", text: "الغيبي والعقيدي" },
+                    { id: "d", text: "القصصي والبلاغي" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 71,
+                text: "الضبط الصحيح لحرف الظاء في 'يَعِظُكُم':",
+                options: [
+                    { id: "a", text: "السكون" },
+                    { id: "b", text: "الضمة" },
+                    { id: "c", text: "الفتحة" },
+                    { id: "d", text: "الكسرة" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 72,
+                text: "الآية التي تضمنت مدحًا:",
+                options: [
+                    { id: "a", text: "نِعِمَّا يعظكم به" },
+                    { id: "b", text: "وجعلناكم شعوبًا وقبائل" },
+                    { id: "c", text: "إن أكرمكم عند الله أتقاكم" },
+                    { id: "d", text: "إن الله يأمركم أن تؤدوا الأمانات" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 73,
+                text: "الطباق في الآية:",
+                options: [
+                    { id: "a", text: "ذكر/أنثى" },
+                    { id: "b", text: "شعوب/قبائل" },
+                    { id: "c", text: "أكرمكم/أتقاكم" },
+                    { id: "d", text: "عليم/خبير" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 74,
+                text: "ما ليس مثالاً على الطباق:",
+                options: [
+                    { id: "a", text: "وهو الذي جعل لكم النجوم..." },
+                    { id: "b", text: "يخرج الحي من الميت..." },
+                    { id: "c", text: "وهو الذي أنشأكم من نفس واحدة..." },
+                    { id: "d", text: "فالق الإصباح..." }
+                ],
+                correct: "a"
+            },
+            {
+                id: 75,
+                text: "الآية التي تدل على الوعيد (الترهيب):",
+                options: [
+                    { id: "a", text: "إن الله نِعِمَّا يعظكم به" },
+                    { id: "b", text: "إذا حكمتم بين الناس أن تحكموا بالعدل" },
+                    { id: "c", text: "إن الله كان سميعًا بصيرًا" },
+                    { id: "d", text: "أولئك لهم عذاب أليم" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 76,
+                text: "الآية التي تتضمن أسلوب مدح:",
+                options: [
+                    { id: "a", text: "إن الله يأمركم أن تؤدوا الأمانات" },
+                    { id: "b", text: "إذا حكمتم بين الناس أن تحكموا بالعدل" },
+                    { id: "c", text: "إن الله نِعِمَّا يعظكم به" },
+                    { id: "d", text: "إن الله كان سميعًا بصيرًا" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 77,
+                text: "الآية التي تدل على تطبيق العدل الشامل:",
+                options: [
+                    { id: "a", text: "إن الله يأمركم أن تؤدوا الأمانات" },
+                    { id: "b", text: "إذا حكمتم بين الناس أن تحكموا بالعدل" },
+                    { id: "c", text: "إن الله نِعِمَّا يعظكم به" },
+                    { id: "d", text: "إن الله عليم خبير" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 78,
+                text: "ما يدل على 'عزم الأمور':",
+                options: [
+                    { id: "a", text: "الانتصار من الظالمين" },
+                    { id: "b", text: "مواجهة الظلم" },
+                    { id: "c", text: "الصبر والمغفرة" },
+                    { id: "d", text: "العمل بالشورى" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 79,
+                text: "المفهوم الذي يدل على 'العدل':",
+                options: [
+                    { id: "a", text: "العدل" },
+                    { id: "b", text: "الإنصاف" },
+                    { id: "c", text: "المساواة" },
+                    { id: "d", text: "الشورى" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 80,
+                text: "الآية التي تتضمن طباقًا:",
+                options: [
+                    { id: "a", text: "يا أيها الناس إنا خلقناكم..." },
+                    { id: "b", text: "وجعلناكم شعوبًا وقبائل..." },
+                    { id: "c", text: "إن الله عليم خبير" },
+                    { id: "d", text: "إن الله كان سميعًا بصيرًا" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 81,
+                text: "القيمة الإنسانية في آية 'خلقناكم من ذكر وأنثى':",
+                options: [
+                    { id: "a", text: "الحدّ على التفاخر" },
+                    { id: "b", text: "فضل التعارف" },
+                    { id: "c", text: "الحدّ على التصالح" },
+                    { id: "d", text: "وجوب الصبر" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 82,
+                text: "العبارة التي تحمل نتيجة لخلق الإنسان من أصل واحد:",
+                options: [
+                    { id: "a", text: "خلق الله بني آدم من أصل واحد" },
+                    { id: "b", text: "ولكم من ذكر وأنثى" },
+                    { id: "c", text: "التعارف والتحاب" },
+                    { id: "d", text: "وفرقكم وجعلكم شعوبًا" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 83,
+                text: "العبارة التي تحمل معنى 'صاحب نصيب وافر من السعادة':",
+                options: [
+                    { id: "a", text: "نِعِمَّا يعظكم به" },
+                    { id: "b", text: "كان ذا حظ" },
+                    { id: "c", text: "ذو خير عظيم" },
+                    { id: "d", text: "شهيد" }
+                ],
+                correct: "b"
+            },
+            {
+                id: 84,
+                text: "القيمة في الآية 'إن الله يأمركم أن تؤدوا الأمانات...':",
+                options: [
+                    { id: "a", text: "وجوب العدل" },
+                    { id: "b", text: "حسن التعامل" },
+                    { id: "c", text: "الموعظة من الله" },
+                    { id: "d", text: "وجوب المساواة" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 85,
+                text: "الرؤية القرآنية التي لا تستثني أحدًا:",
+                options: [
+                    { id: "a", text: "الإنصاف" },
+                    { id: "b", text: "الحكمة" },
+                    { id: "c", text: "حديث الأمانات" },
+                    { id: "d", text: "العدل" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 86,
+                text: "السبب في خلق البشر من أصل واحد:",
+                options: [
+                    { id: "a", text: "الترغيب والترهيب" },
+                    { id: "b", text: "الاختبار والتمييز" },
+                    { id: "c", text: "الاختلاف في الألوان" },
+                    { id: "d", text: "التعارف والتعاون" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 87,
+                text: "القيمة في الآيات (فالق الحب والنوى...):",
+                options: [
+                    { id: "a", text: "العدل" },
+                    { id: "b", text: "التسامح" },
+                    { id: "c", text: "التعارف والتفكر" },
+                    { id: "d", text: "الصبر والتسامح" }
+                ],
+                correct: "c"
+            },
+            {
+                id: 88,
+                text: "الفن البديعي في الآيات:",
+                options: [
+                    { id: "a", text: "الموازنة" },
+                    { id: "b", text: "الجنس" },
+                    { id: "c", text: "الصفة" },
+                    { id: "d", text: "الطباق" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 89,
+                text: "الأسلوب المستخدم للتأثير:",
+                options: [
+                    { id: "a", text: "الوعد والوعيد" },
+                    { id: "b", text: "الجنس والصفة" },
+                    { id: "c", text: "يوم القيامة" },
+                    { id: "d", text: "الترغيب والترهيب" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 90,
+                text: "المقصود بـ 'لقوم يؤمنون':",
+                options: [
+                    { id: "a", text: "خصّ الله به المؤمنين" },
+                    { id: "b", text: "التفكر في الخلق" },
+                    { id: "c", text: "التأمل في الأفلاك" },
+                    { id: "d", text: "خصائص الشمس والقمر" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 91,
+                text: "التوظيف المجازي لـ 'فالق':",
+                options: [
+                    { id: "a", text: "إخراج النبات من الحب" },
+                    { id: "b", text: "جعل في الحب والنوى طلوعًا" },
+                    { id: "c", text: "فلق الصباح" },
+                    { id: "d", text: "فلق ضياء النهار" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 92,
+                text: "الأسلوب في التعامل مع المسيء:",
+                options: [
+                    { id: "a", text: "المقابلة" },
+                    { id: "b", text: "اللوم" },
+                    { id: "c", text: "الوعظ والتخويف" },
+                    { id: "d", text: "العفو والمصاحبة" }
+                ],
+                correct: "d"
+            },
+            {
+                id: 93,
+                text: "ارتباط أداء الأمانات بالحقوق:",
+                options: [
+                    { id: "a", text: "عميق" },
+                    { id: "b", text: "ذهني" },
+                    { id: "c", text: "فطري" },
+                    { id: "d", text: "عرفي" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 94,
+                text: "المقصود بـ 'مشتبه':",
+                options: [
+                    { id: "a", text: "محدث للالتباس" },
+                    { id: "b", text: "مخيف في الظلام" },
+                    { id: "c", text: "خفيف الرائحة" },
+                    { id: "d", text: "ناضر" }
+                ],
+                correct: "a"
+            },
+            {
+                id: 95,
+                text: "نهاية الآية 'لقوم يعقلون':",
+                options: [
+                    { id: "a", text: "يؤمنون" },
+                    { id: "b", text: "يفلحون" },
+                    { id: "c", text: "يعقلون" },
+                    { id: "d", text: "يعلمون" }
+                ],
+                correct: "c"
+            }
+        ];
+
+        // متغيرات التطبيق
+        let timerInterval;
+        let seconds = 0;
+        let userAnswers = {};
+        let bestScore = localStorage.getItem('bestScore') || 0;
+        let currentPage = 1;
+        const questionsPerPage = 10;
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            initQuiz();
+            startTimer();
+            updateBestScoreDisplay();
+            setupPagination();
+        });
+
+        // تهيئة الاختبار
+        function initQuiz() {
+            const questionsContainer = document.getElementById('questions-container');
+            questionsContainer.innerHTML = '';
+            
+            const startIndex = (currentPage - 1) * questionsPerPage;
+            const endIndex = startIndex + questionsPerPage;
+            const questionsToShow = questions.slice(startIndex, endIndex);
+            
+            questionsToShow.forEach(question => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                questionElement.id = `question-${question.id}`;
+                
+                let optionsHtml = '';
+                question.options.forEach(option => {
+                    optionsHtml += `
+                        <div class="option">
+                            <input type="radio" id="q${question.id}_${option.id}" name="q${question.id}" value="${option.id}" ${userAnswers[question.id] === option.id ? 'checked' : ''}>
+                            <label for="q${question.id}_${option.id}">${option.text}</label>
+                        </div>
+                    `;
+                });
+                
+                questionElement.innerHTML = `
+                    <div class="question-number">${question.id}</div>
+                    <div class="question-text">${question.text}</div>
+                    <div class="options">${optionsHtml}</div>
+                `;
+                
+                questionsContainer.appendChild(questionElement);
+                
+                // إضافة مستمعي الأحداث لخيارات الإجابة
+                const inputs = questionElement.querySelectorAll('input[type="radio"]');
+                inputs.forEach(input => {
+                    input.addEventListener('change', function() {
+                        userAnswers[question.id] = this.value;
+                        updateAnsweredQuestions();
+                    });
+                });
+            });
+            
+            // تحديث العدد الإجمالي للأسئلة
+            document.getElementById('total-questions').textContent = questions.length;
+        }
+
+        // إعداد الترقيم الصفحي
+        function setupPagination() {
+            const paginationContainer = document.getElementById('pagination');
+            paginationContainer.innerHTML = '';
+            
+            const totalPages = Math.ceil(questions.length / questionsPerPage);
+            
+            for (let i = 1; i <= totalPages; i++) {
+                const pageButton = document.createElement('button');
+                pageButton.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                pageButton.textContent = i;
+                pageButton.addEventListener('click', function() {
+                    currentPage = i;
+                    initQuiz();
+                    setupPagination();
+                });
+                
+                paginationContainer.appendChild(pageButton);
+            }
+        }
+
+        // بدء المؤقت
+        function startTimer() {
+            seconds = 0;
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(function() {
+                seconds++;
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        // تحديث عرض المؤقت
+        function updateTimerDisplay() {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = seconds % 60;
+            const timerDisplay = `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+            document.getElementById('timer').textContent = timerDisplay;
+        }
+
+        // تحديث عدد الأسئلة المجابة
+        function updateAnsweredQuestions() {
+            const answeredCount = Object.keys(userAnswers).length;
+            document.getElementById('answered-questions').textContent = answeredCount;
+        }
+
+        // تحديث عرض أفضل نتيجة
+        function updateBestScoreDisplay() {
+            document.getElementById('best-score').textContent = `${bestScore}%`;
+        }
+
+        // تقديم الإجابات
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            clearInterval(timerInterval);
+            calculateResults();
+        });
+
+        // إعادة البدء
+        document.getElementById('reset-btn').addEventListener('click', function() {
+            if (confirm('هل تريد إعادة بدء الاختبار؟ سيتم مسح جميع إجاباتك.')) {
+                userAnswers = {};
+                currentPage = 1;
+                initQuiz();
+                setupPagination();
+                startTimer();
+                updateAnsweredQuestions();
+                resetResultsDisplay();
+            }
+        });
+
+        // عرض جميع الأسئلة
+        document.getElementById('show-all-btn').addEventListener('click', function() {
+            document.getElementById('questions-container').scrollTop = 0;
+        });
+
+        // حساب النتائج
+        function calculateResults() {
+            let correctCount = 0;
+            let incorrectCount = 0;
+            
+            questions.forEach(question => {
+                const userAnswer = userAnswers[question.id];
+                const questionElement = document.getElementById(`question-${question.id}`);
+                
+                if (questionElement) {
+                    const options = questionElement.querySelectorAll('.option');
+                    
+                    options.forEach(option => {
+                        option.style.backgroundColor = '';
+                        option.style.borderColor = '#e0e0e0';
+                    });
+                    
+                    if (userAnswer) {
+                        const selectedOption = questionElement.querySelector(`input[value="${userAnswer}"]`).parentElement;
+                        
+                        if (userAnswer === question.correct) {
+                            correctCount++;
+                            selectedOption.style.backgroundColor = '#e6f7e9';
+                            selectedOption.style.borderColor = '#4CAF50';
+                        } else {
+                            incorrectCount++;
+                            selectedOption.style.backgroundColor = '#ffebee';
+                            selectedOption.style.borderColor = '#e74c3c';
+                            
+                            // عرض الإجابة الصحيحة
+                            const correctOption = questionElement.querySelector(`input[value="${question.correct}"]`).parentElement;
+                            correctOption.style.backgroundColor = '#e6f7e9';
+                            correctOption.style.borderColor = '#4CAF50';
+                        }
+                    }
+                }
+            });
+            
+            const totalQuestions = questions.length;
+            const emptyCount = totalQuestions - (correctCount + incorrectCount);
+            const percentage = Math.round((correctCount / totalQuestions) * 100);
+            
+            // تحديث أفضل نتيجة
+            if (percentage > bestScore) {
+                bestScore = percentage;
+                localStorage.setItem('bestScore', bestScore);
+                updateBestScoreDisplay();
+            }
+            
+            // تحديث عرض النتائج
+            document.getElementById('total-score').textContent = `${correctCount}/${totalQuestions}`;
+            document.getElementById('correct-answers').textContent = correctCount;
+            document.getElementById('incorrect-answers').textContent = incorrectCount;
+            document.getElementById('empty-answers').textContent = emptyCount;
+            document.getElementById('score-percentage').textContent = `${percentage}%`;
+            
+            // تحديث دائرة النتيجة
+            document.querySelector('.score-circle').style.setProperty('--percentage', `${percentage}%`);
+            
+            // عرض التوصيات
+            showRecommendations(percentage);
+        }
+
+        // إعادة تعيين عرض النتائج
+        function resetResultsDisplay() {
+            document.getElementById('total-score').textContent = '0/0';
+            document.getElementById('correct-answers').textContent = '0';
+            document.getElementById('incorrect-answers').textContent = '0';
+            document.getElementById('empty-answers').textContent = '0';
+            document.getElementById('score-percentage').textContent = '0%';
+            document.querySelector('.score-circle').style.setProperty('--percentage', '0%');
+            document.getElementById('recommendation-text').textContent = 'أكمل الاختبار لرؤية التوصيات المخصصة حسب أدائك';
+        }
+
+        // عرض التوصيات
+        function showRecommendations(percentage) {
+            let recommendationText = '';
+            
+            if (percentage >= 90) {
+                recommendationText = 'ممتاز! أداؤك رائع في هذا الاختبار. لديك فهم ممتاز للقيم الإنسانية في القرآن الكريم. نوصي بالاستمرار في الدراسة والانتقال إلى مواضيع أكثر تقدمًا.';
+            } else if (percentage >= 80) {
+                recommendationText = 'جيد جدًا! أداؤك قوي في هذا الاختبار. لديك فهم جيد للقيم الإنسانية في القرآن الكريم. نوصي بمراجعة الأسئلة التي أخطأت فيها لتحسين أدائك أكثر.';
+            } else if (percentage >= 70) {
+                recommendationText = 'جيد! لديك فهم مقبول للقيم الإنسانية في القرآن الكريم. نوصي بمراجعة الدروس مرة أخرى والتركيز على الأسئلة التي واجهتك صعوبة فيها.';
+            } else if (percentage >= 60) {
+                recommendationText = 'مقبول! هناك مجال لتحسين أدائك. نوصي بمراجعة شاملة للدروس والتركيز على فهم القيم الإنسانية في القرآن الكريم بشكل أعمق.';
+            } else {
+                recommendationText = 'يحتاج إلى تحسين. نوصي بمراجعة شاملة للدروس والاستعانة بمراجع إضافية لفهم القيم الإنسانية في القرآن الكريم بشكل أفضل.';
+            }
+            
+            document.getElementById('recommendation-text').textContent = recommendationText;
+        }
+    </script>
+</body>
+</html>
